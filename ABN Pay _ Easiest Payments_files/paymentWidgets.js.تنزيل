@@ -1,0 +1,37 @@
+(function(){
+
+	var checkoutId = "FC8F19B595FFE536D6B44A96D7FA2C38.prod01-vm-tx01";
+
+	var setupWidgetDataAndStart = function(data){
+		var wpwl =  data;
+		wpwl.timestamp = new Date().toUTCString();
+		window.wpwl = wpwl;
+
+		// load static files async
+		(function(d,t,w,s,j){
+			s = d.createElement(t), j = d.getElementsByTagName(t)[0];
+			var e = w.checkout.config.environmentConfig;
+			s.src = [e.url, "/v", w.apiVersion, "/static/", e.cacheVersion, "/js/static", w.minified ? ".min" : "", ".js"].join("");
+			s.async = true;
+			if (w.integrity)
+			{
+				s.crossOrigin = 'anonymous';
+				s.integrity = w.integrity;
+			}
+			j.parentNode.insertBefore(s, j);
+		}(document, "script", wpwl));
+	};
+
+
+
+	var widgetData = {
+		"minified": true,
+		"apiVersion": "1",
+		"ndc": "FC8F19B595FFE536D6B44A96D7FA2C38.prod01-vm-tx01",
+		"checkout": {"id":"FC8F19B595FFE536D6B44A96D7FA2C38.prod01-vm-tx01","amount":"18.77","currency":"SAR","paymentType":"DB","config":{"brandConfig":{"brands":[],"overrideShopBrands":false,"activateBrands":false},"registrations":[{"id":"8acda4a29294db360192a43c6b1d103a","paymentBrand":"MADA","card":{"bin":"490980","binCountry":"SA","last4Digits":"2997","holder":"ِANWAR ALMUTHAFFIRI","expiryMonth":"06","expiryYear":"2027","issuer":{"bank":"AL RAJHI BANKING & INV. CORP."},"type":"DEBIT","level":"PREPAID CLASSIC","country":"SA","maxPanLength":"16","binType":"PERSONAL","regulatedFlag":"N"},"customer":{"email":"OTxovSyJIzxN2CNndQw0@abnpay.co","ip":"2a02:cb80:4248:42fe:ade7:d1bc:ec2a:ef7"}},{"id":"8acda4a0902fdeaf0190302698c96895","paymentBrand":"VISA","card":{"bin":"445827","binCountry":"SA","last4Digits":"0892","holder":"ANAWAR MOHAMMED","expiryMonth":"06","expiryYear":"2028","issuer":{"bank":"AL RAJHI BANKING AND INVESTMENT CORP.","website":"HTTP://WWW.ALRAJHIBANK.COM.SA/","phone":"4433 92 000 + 966 OR 33 334 601 +966"},"type":"DEBIT","level":"PREPAID PLATINUM","country":"SA","maxPanLength":"16","binType":"PERSONAL","regulatedFlag":"N"},"customer":{"email":"JZ5q2kkov10joQibAvA7@abnpay.co","ip":"2a02:cb80:4266:31ec:b990:3cf7:c0ec:4edf","browserFingerprint":{"value":"0400JapG4txqVP4Nf94lis1zttBaVgjxlOd9MxCEqgT1MbZlIfq4FM7FqFOIIvk5rbGh1g0WsGkBHQClj8HCIIl/JNFpx/OM5aTqFpGdpVdVZ9NIwoY8ye2u0nVLKa5eUqvJ5dzgojLfFGuxbdvTZvRNMGLy8XpHNJyxx7vnEjdRHBX1iHyhuVlaxnsdUywEcm1K+F9+VNHlcz2VwAGEd3H4L952RAUPKwCzLQAfZaA7jSiwHHrDW3HSYxnPse2ZJCsq4e3f1u/ETzp5VpgkQXTQzZ2bCkUkx/iDStOJDYA3Fsa/4PoTXuhr9FU8NguKENqeSipYNscDiy7T7W+bd9sPirrtkJgS/kMkoFs1mv0mesj/YR6//wGotg/QoILbkjPT9Ntum4Qje4XguAbrXNAzyPPfBp8j9Zgc0s+L8q60j7V3SYyEah9gr9OCPPlJnrU205+m/s9uEinvsD8Ae2HMhAjTuni0YYcF7yZHbT+hap8f6cGkYcj4BMp/aGHCqy0nT43R5j+o8w6EPZpfx7eCJFldLDwUnWTs1eHfkZ0HoJzSt0oGtrebhroDFa/9626vzHC118Tr3/F6geJF5kO8Zn7+7ToQ6j9QRif0QUxF+/FWC4Z0KPmWFyai1kMSJVjS1+J2UeNkPrg4Q2BjiRVT3AHzj486sjgySgPiIcnlrVBLh7h/QYTtLe2xNqKbzYmgq4HnEqNOos1c6njJgQh/4vXJiqy0MXMQOThNipDmXv9I185O+yC2f3lLEO0Tay66NZEyiLNePemJKSIdwO9O5ZtntuUkG6NTXmhQ11UITeIGLDM4fZkS+HhVKFtj4RUEN0wvpmFXnIR+huI6Fw40k82cGDz2Tnqs04eOzsc7kIv/+WLydhuyopXX8Hd7GWxj5vx0h08Rv2Sb1x4cMpEKIsKBuBc+aLOMeVaYJEF00M2y5rEDAARtF2ONlKQFMFWIvep6F4lvbAAGRbys1zaGp2Q7aMUeP9coYaLqc+jBYZE+0oLjhB4wAVaObx777qeiYKhoSeA5F5LdGiDx6mYEQDpQSkqYgR4N31HO29m+gQZGASpJ6ETmLYmy6aKYZxyT1+FQxOb8dXnkTEmWwQPJZ5nCGPGKh21isC2ODMcwYCQtMuQQ3gvsR8jwjs5Ca2/wBdhim9vK/UsQ5XOYm0OqKbAtjgzHMGAkLTLkEN4L7EfI8I7OQmtv8AXYYpvbyv1LEOVzmJtDqimwLY4MxzBgJAzpFXhXpEZv"}}}],"detectIp":true,"oppCnpSaqa":false,"widgetBinValidationActive":false,"redShieldDeviceIdInMsdkActive":false,"cnpCofDefaultSi":false,"cnpCofStoreCardForFutureCitOnly":false,"cnpUpdateEntireCartAndPayments":false,"cnpAdditionalWidgetLogging":false,"cnpAnalyticsLevelPreference":"","overrideHolder":false,"threeDSecureV2Config":{"visaThreeDV2":true,"masterThreeDV2":true,"amexThreeDV2":true,"bcmcThreeDV2":true,"dinersThreeDV2":false,"jcbThreeDV2":true,"cartebancaireThreeDV2":true,"dankortThreeDV2":false,"cashlinkmaltaThreeDV2":true,"unionPayThreeDV2":false,"madaThreeDV2":false,"msdkFlow":"web","populateBrowserParams":true},"environmentConfig":{"url":"https://oppwa.com","defaultPaymentMode":"LIVE","cacheVersion":"7849eeb1cb00c206ce4f367344e2a904"},"workflowSpecificConfig":{"kountConfig":{"active":false,"merchantId":"","sessionId":"","baseUrl":"https://ssl.kaptcha.com/"},"cyberSourceRiskManagementConfig":{"active":false,"merchantId":"","organizationId":"","collectDeviceId":false,"sessionId":"","srcUrl":""},"iovationConfig":{"active":true,"msdkActive":false,"mdr":false,"url":"https://mpsnare.iesnare.com/snare.js"},"affirmConfig":{"active":false,"publicKey":""},"forterConfig":{"active":false,"siteId":"","sessionId":"FC8F19B595FFE536D6B44A96D7FA2C38.prod01-vm-tx01"},"klarnaConfig":{"redirectIfWidgetCloses":true}},"klarnaMerchantIds":[],"paypalRestConfig":{},"msdkConfig":{"ui":"native"},"sendShippingBillingKlarnaClientSide":false,"merchant":{},"createRegistration":false,"amazonpayConfig":{},"clickToPayConfig":{"checkoutExperience":"NONE","dpaBillingPreference":"NONE","dpaShippingPreference":"NONE","dpaAcceptedBillingCountries":[],"dpaAcceptedShippingCountries":[],"dynamicDataType":["CARD_APPLICATION_CRYPTOGRAM_SHORT_FORM"],"consumerNameRequested":false,"consumerEmailAddressRequested":false,"consumerPhoneNumberRequested":false},"samsungPayConfig":{},"pazeConfig":{"shippingPreference":"NONE","billingPreference":"NONE","actionCode":"START_FLOW","intent":"REVIEW_AND_PAY","acceptedShippingCountries":[],"confirmLaunch":false},"b4SepaAsyncWorkflow":false,"registrationPopulated":false,"visaInstallmentConfig":{"enable":false},"standaloneThreeDSecure":false,"aciInstantPayCountry":"US","enableTokenVaultUsage":false,"tokenVaultConfig":{"merchantId":"8a8394c7-4370-6c04-0143-723ea8e8078a"}},"endpoint":"/payment","resourcePath":"/v1/checkouts/FC8F19B595FFE536D6B44A96D7FA2C38.prod01-vm-tx01/payment","customerEmail":"YksnwkPyw4SkAIJMERv8@abnpay.co"}
+	};
+
+	setupWidgetDataAndStart(widgetData);
+
+
+}());
